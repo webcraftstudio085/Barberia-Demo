@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5eddf" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221a14" media="(prefers-color-scheme: dark)">
+<title>Barbería Filo</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* PALETA: beige, crema, café y caramelo */
+:root{--fondo:#f5eddf;--panel:#eadcc3;--texto:#3a2c22;--suave:#6b5a4b;--acento:#80552a;--linea:#cdb995;--hueco:#e0cfb0;--pie:#3a2c22}
+@media (prefers-color-scheme:dark){
+  :root{--fondo:#221a14;--panel:#2c221a;--texto:#f1e7d5;--suave:#c3b29c;--acento:#d2ab74;--linea:#57452f;--hueco:#3d3025;--pie:#17110d;color-scheme:dark}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--fondo);color:var(--texto);font:300 1.08rem/1.7 Jost,system-ui,sans-serif}
+h1,h2,.marca{font-family:"Bodoni Moda",Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(2.5rem,6vw,4.8rem)}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);margin-bottom:1.5rem}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
+.ancho{max-width:1120px;margin:auto;padding-left:clamp(20px,4vw,40px);padding-right:clamp(20px,4vw,40px)}
+
+/* Franjas de color a todo lo ancho */
+header,.banda{box-shadow:0 0 0 100vmax var(--c);background:var(--c);clip-path:inset(0 -100vmax)}
+header{--c:var(--fondo);position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:16px;padding-top:8px;padding-bottom:8px}
+.banda{--c:var(--panel)}
+.marca{font-size:1.6rem}
+nav{display:flex;gap:clamp(18px,3vw,36px)}
+nav a{display:flex;align-items:center;min-height:48px}
+nav a:hover{color:var(--acento)}
+section{padding-top:88px;padding-bottom:88px;scroll-margin-top:64px}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,80px);align-items:center}
+.portada{padding-top:40px}
+.boton{display:inline-flex;justify-content:center;align-items:center;min-height:52px;padding:0 34px;background:var(--texto);color:var(--fondo);font-weight:400;transition:background .2s}
+.boton:hover{background:var(--acento)}
+
+/* Marco de las fotos (se ve el texto mientras no haya imagen) */
+.foto{position:relative;margin:0;width:100%;aspect-ratio:4/5;background:var(--hueco);display:grid;place-content:center;text-align:center;font-size:.9rem;overflow:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portada .foto{max-width:440px;justify-self:end}
+.arco{border-radius:999px 999px 0 0}
+
+ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:72px}
+li{display:flex;align-items:baseline;gap:12px;padding:18px 0;font-size:1.15rem;border-bottom:1px solid var(--linea)}
+li i{flex:1}
+li b{font-weight:500;color:var(--acento)}
+.galeria{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+footer{background:var(--pie);color:#f5eddf;padding:32px 20px;text-align:center;font-size:.9rem}
+
+/* CELULARES */
+@media (max-width:720px){
+  section{padding-top:56px;padding-bottom:56px}
+  .dos,ul{grid-template-columns:1fr}
+  .portada{padding-top:24px}
+  .portada .foto{justify-self:center}
+  .boton{width:100%}
+  /* La galería se desliza con el dedo */
+  .galeria{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory}
+  .galeria .foto{scroll-snap-align:center}
+}
+</style>
+</head>
+<body>
+
+<header class="ancho">
+  <a class="marca" href="#">Filo</a>
+  <nav>
+    <a href="#servicios">Servicios</a>
+    <a href="#galeria">Galería</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+<section class="ancho dos portada">
+  <div>
+    <h1>El oficio de un buen corte</h1>
+    <p>Barbería clásica para el hombre de hoy. Tijera, navaja y el tiempo que cada detalle necesita.</p>
+    <a class="boton" href="#contacto">Reservar cita</a>
+  </div>
+  <figure class="foto arco">
+    <span>Foto de portada<br>portada.jpg</span>
+    <!-- 📷 IMAGEN 1: PORTADA (vertical, 800 x 1000 px) -->
+    <img src="imagenes/portada.jpg" alt="Barbero haciendo un corte" onerror="this.remove()">
+  </figure>
+</section>
+
+<section class="ancho banda" id="servicios">
+  <h2>Servicios</h2>
+  <!-- Precios de ejemplo: cámbialos por los tuyos -->
+  <ul>
+    <li>Corte clásico <i></i><b>$200</b></li>
+    <li>Arreglo de barba <i></i><b>$150</b></li>
+    <li>Afeitado con toalla caliente <i></i><b>$180</b></li>
+    <li>Corte y barba <i></i><b>$320</b></li>
+  </ul>
+</section>
+
+<section class="ancho dos">
+  <figure class="foto">
+    <span>Foto del local<br>nosotros.jpg</span>
+    <!-- 📷 IMAGEN 2: EL LOCAL O EL EQUIPO (vertical) -->
+    <img loading="lazy" src="imagenes/nosotros.jpg" alt="Interior de la barbería" onerror="this.remove()">
+  </figure>
+  <div>
+    <h2>Sin prisas</h2>
+    <p>Atendemos con cita para que no tengas que esperar. Llega, siéntate y disfruta un café mientras nos cuentas qué estilo buscas.</p>
+  </div>
+</section>
+
+<section class="ancho banda" id="galeria">
+  <h2>Nuestro trabajo</h2>
+  <div class="galeria">
+    <figure class="foto">
+      <span>galeria-1.jpg</span>
+      <!-- 📷 IMAGEN 3: GALERÍA -->
+      <img loading="lazy" src="imagenes/galeria-1.jpg" alt="Corte degradado" onerror="this.remove()">
+    </figure>
+    <figure class="foto">
+      <span>galeria-2.jpg</span>
+      <!-- 📷 IMAGEN 4: GALERÍA -->
+      <img loading="lazy" src="imagenes/galeria-2.jpg" alt="Arreglo de barba" onerror="this.remove()">
+    </figure>
+    <figure class="foto">
+      <span>galeria-3.jpg</span>
+      <!-- 📷 IMAGEN 5: GALERÍA -->
+      <img loading="lazy" src="imagenes/galeria-3.jpg" alt="Corte clásico" onerror="this.remove()">
+    </figure>
+  </div>
+</section>
+
+<section class="ancho" id="contacto">
+  <h2>Visítanos</h2>
+  <!-- Cambia dirección, horario y número de WhatsApp -->
+  <p>Calle Principal 123, Centro<br>Lunes a sábado, de 10:00 a 20:00</p>
+  <a class="boton" href="https://wa.me/520000000000">Reservar por WhatsApp</a>
+</section>
+</main>
+
+<footer>© 2026 Barbería Filo. Página de demostración.</footer>
+
+</body>
+</html>
